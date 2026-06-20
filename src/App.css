@@ -1,0 +1,13 @@
+/* App-level layout rules */
+
+/* Ensure sections stack naturally after Hero's pin spacer */
+main {
+  position: relative;
+  z-index: 1;
+  background: var(--color-bg);
+}
+
+/* Divider lines between major sections */
+main > *:not(:first-child) {
+  position: relative;
+}

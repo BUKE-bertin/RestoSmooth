@@ -1,0 +1,249 @@
+.section {
+  position: relative;
+  padding: var(--section-padding) 0;
+  overflow: hidden;
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255, 107, 43, 0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ── Header ── */
+.header {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: #f0ece4;
+}
+
+.titleItalic {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(2.2rem, 5.5vw, 4.5rem);
+  background: linear-gradient(135deg, #ff6b2b, #ffc93c);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  font-size: clamp(0.9rem, 1.5vw, 1rem);
+  color: rgba(240, 236, 228, 0.5);
+  line-height: 1.8;
+  max-width: 500px;
+}
+
+/* ── Grid ── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+/* ── Card ── */
+.card {
+  position: relative;
+  background: #111111;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 20px;
+  padding: 1.75rem 1.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  overflow: hidden;
+  transition: transform 0.3s var(--ease-smooth, cubic-bezier(0.16,1,0.3,1)), border-color 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 107, 43, 0.25);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(255, 107, 43, 0.08);
+}
+
+.card:hover .cardGlow {
+  opacity: 1;
+}
+
+.cardGlow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(255, 107, 43, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.cardEmoji {
+  font-size: 2.8rem;
+  margin-bottom: 0.5rem;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.4));
+  transition: transform 0.3s var(--ease-spring, cubic-bezier(0.34,1.56,0.64,1));
+}
+
+.card:hover .cardEmoji {
+  transform: scale(1.15) rotate(-5deg);
+}
+
+.cardTag {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 0.2rem 0.7rem;
+  border-radius: 50px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+
+.cardTag[data-color="orange"] {
+  background: rgba(255, 107, 43, 0.15);
+  color: #ff8c4a;
+  border: 1px solid rgba(255, 107, 43, 0.2);
+}
+
+.cardTag[data-color="gold"] {
+  background: rgba(255, 201, 60, 0.12);
+  color: #ffc93c;
+  border: 1px solid rgba(255, 201, 60, 0.2);
+}
+
+.cardTag[data-color="red"] {
+  background: rgba(230, 57, 70, 0.12);
+  color: #e85a67;
+  border: 1px solid rgba(230, 57, 70, 0.2);
+}
+
+.cardTag[data-color="green"] {
+  background: rgba(74, 222, 128, 0.1);
+  color: #6ee7a0;
+  border: 1px solid rgba(74, 222, 128, 0.15);
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  flex: 1;
+}
+
+.cardName {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 0.04em;
+  color: #f0ece4;
+  line-height: 1;
+}
+
+.cardDesc {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.82rem;
+  color: rgba(240, 236, 228, 0.45);
+  line-height: 1.7;
+  flex: 1;
+}
+
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.cardPrice {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem;
+  letter-spacing: 0.02em;
+  color: #ff6b2b;
+  line-height: 1;
+  display: block;
+}
+
+.cardCalories {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.68rem;
+  color: rgba(240, 236, 228, 0.25);
+  letter-spacing: 0.05em;
+  display: block;
+  margin-top: 2px;
+}
+
+.addBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 107, 43, 0.12);
+  border: 1px solid rgba(255, 107, 43, 0.2);
+  color: #ff6b2b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s var(--ease-spring, cubic-bezier(0.34,1.56,0.64,1)), box-shadow 0.2s ease;
+  flex-shrink: 0;
+}
+
+.addBtn:hover {
+  background: #ff6b2b;
+  color: #fff;
+  transform: scale(1.12);
+  box-shadow: 0 0 20px rgba(255, 107, 43, 0.4);
+}
+
+/* ── View all ── */
+.viewAll {
+  display: flex;
+  justify-content: center;
+  margin-top: 3rem;
+}
+
+.viewAllBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 2rem;
+  background: transparent;
+  color: rgba(240, 236, 228, 0.7);
+  text-decoration: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50px;
+  transition: color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.viewAllBtn:hover {
+  color: #f0ece4;
+  border-color: rgba(255, 107, 43, 0.4);
+  transform: translateY(-2px);
+}
+
+.viewAllBtn svg {
+  transition: transform 0.25s ease;
+}
+
+.viewAllBtn:hover svg {
+  transform: translateX(4px);
+}
